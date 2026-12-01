@@ -9,8 +9,8 @@ An end-to-end Python time-series analytics and machine learning project evaluati
 ## Executive Summary
 
 * **Grid Penetration & Resource Complementarity:** Across **50,401 hourly observations** (`2015–2020`), wind and solar supplied **811.99 TWh** (**29.03%** of Germany's **2,796.86 TWh** total electricity load), rising from **23.25%** average share in 2015 to **38.03%** across January–September 2020. Wind acts as the primary year-round generation driver, while solar offsets midday peak demand.
-* **Short-Term Forecasting Performance:** Using **33 strictly historical lagged, rolling, and cyclical calendar features**, a `HistGradientBoostingRegressor` trained on a chronological 80/20 split achieved an **MAE of 665.3 MW**, **RMSE of 995.5 MW**, and **R<sup>2</sup> of 0.9928** across 10,047 unseen test hours—reducing MAE by **63.2%** compared to a 1-hour persistence baseline (`1,806.2 MW`).
-* **Decarbonization Impact:** At a baseline fossil displacement factor of **0.45 tCO<sub>2</sub>/MWh**, German wind and solar generation avoided **365.40 MtCO<sub>2</sub>** (**324.80–649.60 {MtCO<sub>2</sub>** across a `0.40–0.80 tCO₂/MWh` sensitivity range), with wind accounting for **71.7%** (**262.05 MtCO<sub>2</sub>**) of total avoided emissions.
+* **Short-Term Forecasting Performance:** Using **33 strictly historical lagged, rolling, and cyclical calendar features**, a `HistGradientBoostingRegressor` trained on a chronological 80/20 split achieved an **MAE of 665.3 MW**, **RMSE of 995.5 MW**, and **R<sup>2</sup> of 0.9928** across 10,047 unseen test hours—reducing MAE by **63.2%** compared to a 1-hour persistence baseline (1,806.2 MW).
+* **Decarbonization Impact:** At a baseline fossil displacement factor of **0.45 tCO<sub>2</sub>/MWh**, German wind and solar generation avoided **365.40 MtCO<sub>2</sub>** (**324.80–649.60 MtCO<sub>2</sub>** across a 0.40–0.80 tCO₂/MWh sensitivity range), with wind accounting for **71.7%** (**262.05 MtCO<sub>2</sub>**) of total avoided emissions.
 
 ---
 
@@ -20,7 +20,7 @@ An end-to-end Python time-series analytics and machine learning project evaluati
 | :--- | :--- | :--- |
 | **1. Data Ingestion & Audit** | [`notebooks/01_data_ingestion_and_audit.ipynb`](01_data_ingestion_and_audit.ipynb) | Country completeness screening, timestamp continuity audit, and time-based interpolation |
 | **2. Exploratory Data Analysis** | [`notebooks/02_eda_renewable_vs_load.ipynb`](02_eda_renewable_vs_load.ipynb) | Diurnal/seasonal alignment, wind vs. solar complementarity, and net-load shortfall analysis |
-| **3. Feature Engineering** | [`notebooks/03_feature_engineering.ipynb`](03_feature_engineering.ipynb) | Leakage-free lag features (`1h–168h`), shifted rolling stats, and cyclical sine/cosine encodings |
+| **3. Feature Engineering** | [`notebooks/03_feature_engineering.ipynb`](03_feature_engineering_and_forecasting.ipynb) | Leakage-free lag features (`1h–168h`), shifted rolling stats, and cyclical sine/cosine encodings |
 | **4. Forecasting & CO<sub>2</sub> Impact** | [`notebooks/04_forecasting_and_co2_displacement.ipynb`](04_forecasting_and_co2_displacement.ipynb) | Chronological 80/20 split, persistence benchmarks, `HistGradientBoostingRegressor`, diagnostics, and CO<sub>2</sub> displacement |
 | **Full Project Report** | [`reports/Python_Renewable_Generation_Forecasting_Report.pdf`](Python_Renewable_Generation_Forecasting_Report.pdf) | Complete 10-page documented technical report with methodology, diagnostics, and recommendations |
 
@@ -32,7 +32,7 @@ An end-to-end Python time-series analytics and machine learning project evaluati
 ![Average Hourly and Monthly Profiles in Germany](eda_hourly_monthly_profiles.png)
 
 * **Diurnal Alignment:** National load peaks between `06:00–18:00 UTC` (~63,500 MW peak), closely matched by midday solar generation (~14,400 MW average at `11:00 UTC`), while wind maintains a steady ~10,600–12,200 MW hourly average across day and night.
-* **Seasonal Balance:** Winter wind surges (`October–March`) offset lower winter irradiance and higher heating/industrial load, keeping monthly average renewable share stable between **25.9%** (November) and **33.9%** (December).
+* **Seasonal Balance:** Winter wind surges (`October–March`) offset lower winter irradiance and higher heating/industrial load, keeping monthly average renewable share stable between **25.9%** (minimum in November) and **33.9%** (maximum in December).
 
 ---
 
